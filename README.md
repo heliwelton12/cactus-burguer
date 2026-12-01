@@ -26,7 +26,6 @@ O **Cactus Burguer** é um cardápio digital desenvolvido para facilitar a escol
 
 A aplicação é responsiva, funciona diretamente no navegador e não exige cadastro ou instalação de aplicativo. O catálogo possui **58 produtos distribuídos em 8 categorias**. O atendimento e a confirmação de cada pedido são realizados pela loja no WhatsApp.
 
-**Site oficial:** [cactusburguer.pages.dev](https://cactusburguer.pages.dev)
 
 ## Funcionalidades
 
