@@ -1,132 +1,216 @@
 <div align="center">
+  <img src="public/favicon-192x192.png" alt="Cactchô, mascote oficial do Cactus Burguer" width="160" height="160" />
 
-# Cactus Burguer
+  <h1>Cactus Burguer</h1>
 
-### Cardápio digital com personalização, carrinho e pedidos pelo WhatsApp
+  <p><strong>Nordeste é tradição. É sabor. É Cactus!</strong></p>
+  <p>Cardápio digital interativo com pedidos pelo WhatsApp, delivery e retirada.</p>
 
-Projeto em código independente, desenvolvido com React + Vite e preparado para versionamento no GitHub e publicação via Cloudflare Pages.
+  <p><strong>Versão 1.0.3</strong> · React 19 · Vite 7 · Rive · Cloudflare Pages</p>
 
-> Esta aplicação **não depende do ChatGPT Sites**. O site atualmente usado pela lanchonete e seu QR Code permanecem separados e intocados enquanto não houver decisão explícita de migração.
-
+  <p><a href="https://cactusburguer.pages.dev"><strong>Acessar o cardápio oficial</strong></a></p>
+  <p>
+    <a href="#funcionalidades">Funcionalidades</a> ·
+    <a href="#conheça-o-cactchô">Cactchô</a> ·
+    <a href="#executar-localmente">Instalação</a> ·
+    <a href="#publicação">Publicação</a> ·
+    <a href="#documentação">Documentação</a>
+  </p>
 </div>
 
 ---
 
-## Status
+## Sobre o projeto
 
-**v1.0.3 — Pedido direto e comanda digital.** Versão acumulada com as melhorias 1.0.1 e 1.0.2, hospedagem no Cloudflare Pages, sem voz. Endereço oficial: https://cactusburguer.pages.dev.
+O **Cactus Burguer** é um cardápio digital desenvolvido para facilitar a escolha, a personalização e o envio de pedidos da hamburgueria pelo WhatsApp. A identidade visual valoriza o Nordeste, com tons quentes e o Cactchô como mascote e guia interativo.
 
-- Cactchô com presença dinâmica no celular e até três acompanhamentos opcionais por pedido.
-- Comanda PNG gerada localmente, mesmo código do texto, sem frete na retirada.
-- Envio em texto direto para a loja como opção principal. Cópia e compartilhamento de PNG como alternativas, com abertura direta do contato para colar ou anexar manualmente.
-- Consulte [ATUALIZACAO-V1.0.3.md](ATUALIZACAO-V1.0.3.md) para instalar, testar e republicar.
+A aplicação é responsiva, funciona diretamente no navegador e não exige cadastro ou instalação de aplicativo. O catálogo possui **58 produtos distribuídos em 8 categorias**. O atendimento e a confirmação de cada pedido são realizados pela loja no WhatsApp.
 
-Catálogo com 58 produtos em 8 categorias; Xodó do Sertão a R$ 18,00. Mantidos X-Da Casa, pastéis, tapiocas doces e adicionais dos cachorros-quentes conforme confirmação do cliente.
+**Site oficial:** [cactusburguer.pages.dev](https://cactusburguer.pages.dev)
 
-- Funcionamento anunciado a partir das 8h; não há bloqueio por horário nem indicador artificial de aberto/fechado. O cabeçalho informa “Pedidos pelo WhatsApp”.
-- Em telas de até 820 px, carrinho inferior com subtotal, Cactchô junto à barra, banner compacto e atendimento/personalização com área rolável.
-- Saudação automática, ajuda e confirmação de produtos disponíveis também no celular. Balões sem rolagem horizontal, preservando a barra inferior.
-- Solicitações de pedidos a qualquer horário, sujeitas à confirmação pelo WhatsApp.
-- Delivery com endereço, taxa a consultar e total final a confirmar; retirada com total conhecido.
-- Busca por nome, categoria ou ingrediente, sem distinção de acentos.
-- Link do Street View fornecido para a fachada da loja na Travessa Padre Jacobino, 188, mantendo a referência ao Colégio Eliel.
-- Carrinho e rascunho do atendimento salvos no navegador; confirmação do envio antes de limpar o pedido.
+## Funcionalidades
 
-- Tela de agradecimento após confirmação de envio pelo cliente, com confetes, animação Rive e mensagens para entrega ou retirada.
-- Guia interativo com oito categorias; sugestões de acompanhamentos opcionais, uma vez por pedido, com preços do catálogo.
-- Reação do mascote ao toque, frases nordestinas variadas, saudação de retorno e mensagens nas datas especiais configuradas.
-- Atendimento exclusivamente por texto e animações. A síntese de voz e os controles de áudio foram removidos por decisão do cliente.
-- Último pedido salvo somente mediante escolha explícita na despedida. Histórico local com itens, quantidades, personalizações estruturadas e primeiro nome; sem endereço, pagamento ou observações. Repetição revalida o catálogo e não envia automaticamente.
+| Área | Recursos |
+| --- | --- |
+| Cardápio | Hambúrgueres, cachorros-quentes, bebidas, pastéis, cuscuz, tapiocas, tapiocas doces e batatas. Busca por nome, categoria ou ingrediente. |
+| Personalização | Escolha de adicionais, retirada de ingredientes, quantidades e observações. |
+| Carrinho | Cálculo de valores, edição de itens, rascunho local e confirmação antes de esvaziar. |
+| Delivery e retirada | Endereço e localização opcional para entrega, rota e fachada no Google Maps. Frete a consultar somente no delivery. |
+| Pedidos | Código de identificação, revisão, envio direto em texto pelo WhatsApp e comanda digital em PNG. |
+| Experiência | Favoritos, links individuais de produtos, repetição do último pedido mediante autorização e sugestões de acompanhamentos. |
+| Privacidade | Controle dos dados salvos no dispositivo e opção de limpeza. |
+| Web | Layout responsivo, acessibilidade, avisos de conexão, SEO, sitemap e página 404 personalizada. |
 
-- Favoritos persistidos no dispositivo, com filtro próprio e busca; links individuais abrem a personalização do produto.
-- Referência do pedido gerada localmente, mantida no rascunho, na revisão, na mensagem copiada, no WhatsApp e na despedida. Não representa confirmação da loja.
-- Delivery com localização opcional autorizada (HTTPS) ou link válido do Google Maps colado pelo cliente; endereço continua obrigatório. O frete continua a consultar.
-- Confirmação antes de esvaziar o carrinho; área de privacidade para apagar os dados locais, incluindo favoritos, rascunho e histórico.
-- Guia do Cactchô com recomendações por orçamento, surpresa aleatória e perguntas frequentes, sem APIs pagas.
-- Arte Open Graph em JPEG 1200 × 630. No build de produção, defina `VITE_PUBLIC_SITE_URL` com o endereço público HTTPS. Sem URL definitiva configurada, a tag noindex permanece ativa.
-- Busca pré-indexada, cards memoizados, eventos de scroll agrupados por frame, foco de teclado, áreas de toque e link para pular ao cardápio. Não foi executada auditoria WCAG ou benchmark de desempenho.
+O horário anunciado é a partir das 8h, sem bloqueio fixo de fechamento. Os pedidos estão sempre sujeitos à confirmação da loja.
 
-Consulte [V1.0.0](docs/V1.0.0.md) e [DEPLOY](docs/DEPLOY.md) para o roteiro de validação e publicação atual. As versões anteriores permanecem no histórico.
+## Conheça o Cactchô
+
+O **Cactchô** é o mascote oficial e atendente interativo do cardápio. Ele utiliza animações Rive e mensagens de texto com expressões nordestinas para acompanhar o cliente durante a experiência de compra.
+
+- Boas-vindas, reações ao toque e confirmação de produtos adicionados.
+- Presença dinâmica no celular: amplia-se durante as interações e diminui durante a navegação.
+- Guia do cardápio, sugestões por orçamento, opção “Me surpreenda!” e perguntas frequentes.
+- Até três sugestões opcionais de acompanhamentos, considerando o conteúdo do carrinho e os preços reais.
+- Saudação de retorno, mensagens em datas especiais e comemoração com confetes após a confirmação do envio.
+
+O atendimento não utiliza síntese de voz, APIs de IA ou serviços pagos.
+
+## Fluxo do pedido
+
+1. Escolher os produtos e personalizá-los.
+2. Revisar o carrinho e, se desejar, aceitar sugestões do Cactchô.
+3. Informar os dados necessários, selecionar delivery ou retirada e a forma de pagamento.
+4. Conferir o resumo e enviar pelo WhatsApp.
+5. Confirmar o envio para concluir a experiência com o Cactchô.
+
+### Delivery e retirada
+
+| Modalidade | Informações de valores |
+| --- | --- |
+| Delivery | Subtotal dos itens, frete a consultar e total final a confirmar com a loja. |
+| Retirada | Total conhecido dos produtos, sem frete nem endereço de entrega. |
+
+### Comanda digital
+
+A versão 1.0.3 permite gerar uma comanda PNG no próprio navegador, com o mesmo código e os mesmos dados da mensagem em texto. O envio em texto abre diretamente a conversa da hamburgueria.
+
+A imagem pode ser visualizada, salva, copiada ou compartilhada em navegadores compatíveis. O cliente deve colar ou anexar a comanda manualmente no WhatsApp; o link `wa.me` não permite pré-anexar imagens. O compartilhamento nativo pode exigir a escolha do destinatário.
+
+Copiar, salvar ou abrir a conversa não confirma o recebimento do pedido. O carrinho só é limpo após confirmação explícita do envio pelo cliente.
 
 ## Tecnologias
 
-- React 19
-- Vite 7
-- JavaScript / JSX
-- CSS responsivo
-- `localStorage`
-- integração com WhatsApp
-- Configuração de Git/GitHub e Cloudflare Pages preparada
+| Tecnologia | Utilização |
+| --- | --- |
+| React 19 | Componentes e gerenciamento da interface. |
+| Vite 7 | Desenvolvimento local e build de produção. |
+| JavaScript / JSX | Lógica da aplicação e regras do cardápio. |
+| CSS | Identidade visual, responsividade e animações de interface. |
+| Rive | Animações do Cactchô. |
+| Web APIs / Canvas | Localização, compartilhamento, área de transferência e geração da comanda PNG. |
+| localStorage | Persistência local do carrinho, favoritos e preferências. |
+| WhatsApp / Google Maps | Comunicação com a loja e localização. |
+| Node.js | Scripts de publicação e testes automatizados. |
+| GitHub / Cloudflare Pages | Versionamento e hospedagem estática. |
+
+A aplicação não utiliza banco de dados externo ou servidor próprio.
 
 ## Executar localmente
 
+**Pré-requisitos:** Git, Node.js 22.18.0 (versão indicada em `.node-version`) e npm.
+
 ```bash
-npm ci
+git clone https://github.com/heliwelton12/cactus-burguer.git
+cd cactus-burguer
+npm ci --include=dev
 npm test
 npm run dev
 ```
 
-### Build de produção
+Para testar em um celular conectado à mesma rede do computador:
 
 ```bash
-npm run build
+npm run dev -- --host 0.0.0.0
+```
+
+Abra o endereço de rede exibido pelo Vite. A localização, a cópia de imagens e o compartilhamento nativo podem exigir HTTPS e suporte do navegador.
+
+## Testes e qualidade
+
+```bash
+npm test
+```
+
+A versão 1.0.3 foi entregue com **54 testes automatizados aprovados**, conforme o registro em [ATUALIZACAO-V1.0.3.md](ATUALIZACAO-V1.0.3.md). Os testes cobrem catálogo, valores, carrinho, sugestões, privacidade, checkout, comanda digital e configuração de publicação.
+
+O build de produção e os recursos que dependem de dispositivos reais devem ser validados a cada nova versão. Não há certificação formal de acessibilidade ou auditoria externa de segurança.
+
+## Publicação
+
+O site oficial utiliza **Cloudflare Pages**, no projeto existente `cactusburguer`, com publicação por Direct Upload.
+
+Após concluir os testes:
+
+```bash
+npm run build:public -- https://cactusburguer.pages.dev
+```
+
+O build gera a pasta `dist/`, incluindo os arquivos estáticos, metadados, sitemap, robots.txt, página 404 e cabeçalhos de segurança.
+
+No painel do Cloudflare, acesse o projeto existente, crie um novo deployment e envie **somente a pasta `dist/`**. Utilize Preview para homologação e Production para publicar a versão aprovada no endereço oficial.
+
+Não envie `node_modules/`, arquivos de ambiente privados ou o ZIP do código-fonte. O upload manual atual não é um deploy automático a partir do GitHub.
+
+Para inspecionar o build localmente:
+
+```bash
 npm run preview
 ```
 
-## Estrutura
+Consulte o [guia de publicação](docs/DEPLOY.md) para detalhes de SEO, indexação, segurança e validação em HTTPS.
+
+## Estrutura do projeto
 
 ```text
 cactus-burguer/
-├── docs/
-│   ├── PRD.md
-│   ├── REQUISITOS-TECNICOS.md
-│   ├── FLUXO-DA-APLICACAO.md
-│   ├── UI-UX.md
-│   ├── MODELO-DE-DADOS.md
-│   ├── PLANO-DE-IMPLEMENTACAO.md
-│   ├── ARQUITETURA.md
-│   ├── SEGURANCA.md
-│   ├── SEO.md
-│   ├── PERFORMANCE.md
-│   ├── DEPLOY.md
-│   └── HISTORICO-PROBLEMAS-CORRECOES.md
+├── docs/                      # Documentação técnica e histórica
 ├── public/
+│   ├── images/                # Artes e imagens otimizadas
+│   ├── rive/                  # Animação do Cactchô
+│   ├── favicon-192x192.png     # Ícone oficial do mascote
+│   ├── 404.html               # Página de erro personalizada
+│   └── _headers               # Cabeçalhos de segurança
+├── scripts/                   # Build público e metadados
 ├── src/
+│   ├── components/            # Componentes React
+│   ├── config/store.js        # Informações da hamburgueria
+│   ├── data/menu.js           # Catálogo e preços
+│   ├── hooks/                 # Conexão e viewport móvel
+│   ├── utils/                 # Regras, pedidos e persistência
+│   ├── App.jsx
+│   └── styles.css
+├── tests/                     # Testes automatizados
 ├── CHANGELOG.md
 ├── TESTES.md
-├── index.html
+├── README.md
 ├── package.json
 └── vite.config.js
 ```
 
-## Documentação do projeto
+## Manutenção e versionamento
 
-| Documento | Função |
-|---|---|
-| [PRD](docs/PRD.md) | problema, público, escopo, requisitos e regras de negócio |
-| [Requisitos técnicos](docs/REQUISITOS-TECNICOS.md) | stack, runtime, restrições e build |
-| [Fluxo da aplicação](docs/FLUXO-DA-APLICACAO.md) | jornadas e decisões do usuário/sistema |
-| [UI/UX](docs/UI-UX.md) | design system, mobile e acessibilidade |
-| [Modelo de dados](docs/MODELO-DE-DADOS.md) | produtos, carrinho, cliente e persistência |
-| [Plano de implementação](docs/PLANO-DE-IMPLEMENTACAO.md) | fases, gates e status |
-| [Arquitetura](docs/ARQUITETURA.md) | responsabilidades e organização do código |
-| [Segurança](docs/SEGURANCA.md) | dados, segredos, dependências e headers |
-| [SEO](docs/SEO.md) | indexação, canonical e metadados |
-| [Performance](docs/PERFORMANCE.md) | budgets, assets e medições |
-| [Deploy](docs/DEPLOY.md) | fluxo localhost → GitHub → Cloudflare |
-| [Histórico de problemas](docs/HISTORICO-PROBLEMAS-CORRECOES.md) | bugs, decisões e correções |
+- **`main`**: versão estável do código.
+- **`develop`**: desenvolvimento de melhorias.
+- **`release/v1.0.3`**: histórico da atualização acumulada.
 
-## Regra de publicação desta fase
+As alterações devem ser testadas antes da integração à versão estável. A publicação no Cloudflare é uma etapa separada.
 
-A versão em código permanece em desenvolvimento local até passar pelo gate descrito em `TESTES.md` e `docs/PLANO-DE-IMPLEMENTACAO.md`. Não fazer push/deploy de release antes da revisão.
+Para atualizar produtos e preços, edite [src/data/menu.js](src/data/menu.js). Para informações da loja, utilize [src/config/store.js](src/config/store.js). Revise o [CHANGELOG.md](CHANGELOG.md), execute os testes e gere um novo build antes da publicação.
 
-## Próximas etapas
+## Documentação
 
-1. executar `npm run build` e `npm run preview`;
-2. concluir regressão curta da v0.3.0;
-3. validar mensagem completa do WhatsApp em horário aberto;
-4. inserir/revisar assets oficiais;
-5. concluir segurança, SEO, acessibilidade e performance;
-6. criar o repositório GitHub;
-7. publicar uma cópia separada no Cloudflare Pages;
-8. regressão na URL real antes de qualquer release estável.
+| Documento | Conteúdo |
+| --- | --- |
+| [Atualização v1.0.3](ATUALIZACAO-V1.0.3.md) | Comanda digital, WhatsApp e instruções da versão. |
+| [Versão 1.0.0](docs/V1.0.0.md) | Base de lançamento e homologação. |
+| [Changelog](CHANGELOG.md) | Histórico das versões e melhorias. |
+| [Testes](TESTES.md) | Roteiro e registros de validação. |
+| [Arquitetura](docs/ARQUITETURA.md) | Organização técnica e responsabilidades. |
+| [Requisitos técnicos](docs/REQUISITOS-TECNICOS.md) | Stack e restrições do projeto. |
+| [Fluxo da aplicação](docs/FLUXO-DA-APLICACAO.md) | Jornadas de compra e atendimento. |
+| [Modelo de dados](docs/MODELO-DE-DADOS.md) | Produtos, carrinho e persistência. |
+| [UI/UX](docs/UI-UX.md) | Identidade, responsividade e interface. |
+| [Segurança](docs/SEGURANCA.md) · [SEO](docs/SEO.md) · [Performance](docs/PERFORMANCE.md) | Qualidade e operação web. |
+| [Deploy](docs/DEPLOY.md) | Publicação e manutenção no Cloudflare. |
+| [PRD](docs/PRD.md) · [Plano de implementação](docs/PLANO-DE-IMPLEMENTACAO.md) | Planejamento e decisões históricas. |
+| [Histórico de problemas e correções](docs/HISTORICO-PROBLEMAS-CORRECOES.md) | Registro de decisões e correções. |
+
+Documentos de versões anteriores são mantidos como histórico. Em caso de divergência, consulte as regras da versão atual e o código correspondente.
+
+---
+
+<div align="center">
+  <p><strong>Cactus Burguer</strong> — Cardápio digital</p>
+  <p>Desenvolvimento: <a href="https://github.com/heliwelton12">heliwelton12</a></p>
+  <p><a href="https://cactusburguer.pages.dev">É sabor. É Cactus!</a></p>
+</div>
