@@ -82,9 +82,10 @@ export default function ProductModal({ product, editingItem, onClose, onSave }) 
 
   return (
     <div className="modal-root" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
-      <button className="modal-backdrop" type="button" aria-label="Fechar personalização" onClick={onClose} />
+      <button className="modal-backdrop" type="button" tabIndex={-1} aria-label="Fechar personalização" onClick={onClose} />
 
       <section className="product-modal" ref={modalRef}>
+        <div className="product-modal-content">
         <div className="modal-heading">
           <div>
             <span>MONTE DO SEU JEITO</span>
@@ -157,6 +158,7 @@ export default function ProductModal({ product, editingItem, onClose, onSave }) 
           />
         </label>
 
+        </div>
         <div className="modal-footer-action">
           <div>
             <span>Total do item</span>

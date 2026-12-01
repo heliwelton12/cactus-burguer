@@ -1,5 +1,9 @@
 # Documentação — Cactus Burguer
 
+## Versão atual
+
+- [Regras e homologação da v0.7.0](V0.7.0.md) — prevalece sobre as regras antigas de horário e retirada exclusiva descritas nos documentos históricos.
+
 ## Planejamento
 
 - [PRD](PRD.md)

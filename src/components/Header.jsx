@@ -1,5 +1,4 @@
 import { STORE } from '../config/store';
-import StoreStatus from './StoreStatus';
 
 function LocationIcon() {
   return (
@@ -19,11 +18,11 @@ function PaymentIcon() {
   );
 }
 
-export default function Header({ status, cartCount, orderVersion, onOpenCart }) {
+export default function Header({ cartCount, orderVersion, onOpenCart }) {
   return (
     <>
-      <div className="top-strip">
-        TODOS OS DIAS · 8H ÀS 21H
+      <div className="top-strip" id="topo">
+        TODOS OS DIAS · A PARTIR DAS {STORE.openHour}H
       </div>
 
       <nav className="sticky-site-nav" aria-label="Navegação principal">
@@ -33,9 +32,7 @@ export default function Header({ status, cartCount, orderVersion, onOpenCart }) 
             <span>BURGUER</span>
           </a>
 
-          <div className="header-status" aria-label="Status atual da loja">
-            <StoreStatus status={status} compact />
-          </div>
+          <span className="header-order-channel">Pedidos pelo WhatsApp</span>
 
           <button
             className={`sticky-cart-button ${cartCount > 0 ? 'has-items' : ''}`}
@@ -52,15 +49,29 @@ export default function Header({ status, cartCount, orderVersion, onOpenCart }) 
         </div>
       </nav>
 
-      <header className="site-header" id="topo">
+      <header className="site-header">
         <div className="hero-photo-layer" aria-hidden="true">
-          <img
-            src="/images/cactus-hero-original.webp"
-            alt=""
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/images/cactus-hero-v061-640.avif 640w, /images/cactus-hero-v061-960.avif 960w, /images/cactus-hero-v061-1080.avif 1080w"
+              sizes="(max-width: 820px) 100vw, 71vw"
+            />
+            <source
+              type="image/webp"
+              srcSet="/images/cactus-hero-v061-640.webp 640w, /images/cactus-hero-v061-960.webp 960w, /images/cactus-hero-v061-1080.webp 1080w"
+              sizes="(max-width: 820px) 100vw, 71vw"
+            />
+            <img
+              src="/images/cactus-hero-v061-1080.webp"
+              alt=""
+              width="1080"
+              height="912"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
 
         <div className="hero-shell">
@@ -74,7 +85,7 @@ export default function Header({ status, cartCount, orderVersion, onOpenCart }) 
             <span className="hero-divider" aria-hidden="true" />
 
             <p className="hero-description">
-              Escolha seus favoritos, personalize do seu jeito e combine a retirada pelo WhatsApp.
+              Escolha seus favoritos, personalize do seu jeito e combine a entrega ou a retirada pelo WhatsApp.
             </p>
 
             <div className="hero-actions">
@@ -89,8 +100,10 @@ export default function Header({ status, cartCount, orderVersion, onOpenCart }) 
           <div className="hero-meta-card meta-card-with-icon">
             <span className="meta-icon"><LocationIcon /></span>
             <div>
-              <span className="meta-label">RETIRADA</span>
+              <span className="meta-label">DELIVERY E RETIRADA</span>
               <strong>{STORE.address}</strong>
+              <a className="store-map-link" href={STORE.mapsUrl} target="_blank" rel="noopener noreferrer">Ver fachada no Google Maps ↗</a> <a className="store-map-link store-directions-link" href={STORE.directionsUrl} target="_blank" rel="noopener noreferrer" title="Rota até o ponto aproximado na via; confira a fachada">Como chegar ↗</a>
+              <span className="delivery-meta">Taxa de entrega a consultar</span>
             </div>
           </div>
 

@@ -1,17 +1,20 @@
 {
   "name": "cactus-burguer",
   "private": true,
-  "version": "0.6.0",
+  "version": "1.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "build:public": "node scripts/build-public.mjs"
   },
   "dependencies": {
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "@rive-app/react-canvas": "^4.36.0"
+    "@rive-app/react-canvas": "^4.36.0",
+    "@rive-app/canvas": "2.44.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.4",

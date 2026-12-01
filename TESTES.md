@@ -1,4 +1,64 @@
+# Validação v1.0.3
+
+- 54 testes Node aprovados (49 anteriores e 5 novos).
+- Os novos testes cobrem URL de texto e conversa sem texto, suporte a ClipboardItem, gravação do PNG, indisponibilidade ou recusa de permissão e tipo de arquivo inválido.
+- Chromium auxiliar aprovado em 390x844, 320x568 e 1280x800: PNG e download reais, clipboard/WhatsApp/Web Share/armazenamento simulados, Rive estático.
+- Homologação real pendente: Vite, Rive, Safari/Android, WhatsApp e colagem de PNG em contexto HTTPS.
+- Não houve publicação ou envio real de pedido.
+
+# Homologação v1.0.0
+
+- [x] 37 testes automatizados (Node)
+- [x] Sintaxe de JS/JSX
+- [x] Fluxos completos simulados em 390×844 e 1280×800, incluindo offline/online
+- [x] Página 404 estática em três tamanhos, incluindo navegação por teclado (status HTTP real pendente)
+- [ ] `npm ci` e build real no computador; cache deste ambiente não contém todas as dependências
+- [ ] Rive real carregado via WASM local, CSP, GPS, cópia e compartilhamento em HTTPS no iPhone/Android
+- [ ] Resposta real 404, cabeçalhos HTTP, sitemap e Open Graph na URL definitiva
+- [ ] Lighthouse, zoom, teclado e leitor de tela; auditoria npm com rede
+
+Detalhes e checklist: [V1.0.0](docs/V1.0.0.md), [DEPLOY](docs/DEPLOY.md).
+
+---
+
 # Registro de Testes — Cactus Burguer
+
+## Validação da v0.9.0
+
+- `npm test`: 28/28 aprovados (18 anteriores e 10 adicionais em `tests/experience.test.mjs`).
+- QA auxiliar Chromium em 320×568, 390×844, 740×360, 768×1024 e 1280×800: favoritos, link, guia, orçamento, surpresa, FAQ, GPS simulado negado e autorizado, remoção e colagem de link, referência, cópia, mensagem WhatsApp interceptada, agradecimento, histórico, repetição, confirmação de esvaziamento e privacidade. Conferidos limites dos painéis e ausência de overflow horizontal; sem erros JavaScript nos fluxos aprovados.
+- QA por bundle auxiliar, imagem estática no lugar do Rive, armazenamento em memória e APIs do navegador simuladas; não comprova comportamento real de permissões, clipboard, compartilhamento nativo ou animações. `npm run build` não pôde ser concluído neste ambiente: binários nativos Linux ausentes. Nenhum pedido enviado e nenhuma publicação realizada.
+- Roteiro: `docs/V0.9.0.md`.
+
+## Validação da v0.8.1
+
+- 18/18 testes automatizados aprovados. QA auxiliar em Chromium: fluxo completo aprovado em 320×568, 390×844, 768×1024 e 1280×800; em 740×360, conferido até a tela de agradecimento, com execução interrompida antes de concluir o teste de retorno/repetição. Nos fluxos completos, ausência de controles de voz e de chamadas de síntese confirmada. QA com imagem estática no lugar de Rive, armazenamento em memória e WhatsApp simulado. Build Vite e homologação real de animação/navegador não realizados nesta revisão. Nenhum pedido real enviado e nenhuma publicação realizada.
+- Roteiro atual: `docs/V0.8.1.md`. Registros anteriores são históricos.
+
+## Validação da v0.8.0
+
+- `npm test`: 18/18 aprovados (11 testes anteriores e 7 novos sobre frases, recomendações, calendário, privacidade, repetição e armazenamento).
+- QA auxiliar em Chromium: aprovado em 320×568, 390×844, 768×1024, 1280×800 e 740×360. Exercitados guia, ativação/desativação e repetição da voz simulada, reação ao toque, sugestão aceita/recusada, checkout de entrega/retirada, confirmação de envio, despedida, salvamento opcional, nova visita e repetição. Conferidos limites do painel e ausência de overflow horizontal.
+- O QA foi executado com bundle auxiliar, React do projeto anterior, imagem estática do mascote, armazenamento em memória e mocks para voz e WhatsApp. Não comprova áudio/Rive/persistência/navegação externa reais.
+- `npm ci --offline` não concluiu por dependências ausentes no cache. Build Vite e homologação no iOS/Android/desktop pendentes. Sem publicação nem envio real de pedidos.
+- Roteiro atual: `docs/V0.8.0.md`. Registros anteriores são históricos.
+
+## Validação da v0.7.1
+
+- `npm test`: 11/11 testes de catálogo, carrinho, busca, horário, checkout, WhatsApp e configuração Maps aprovados.
+- QA de interface em Chromium com bundle auxiliar e assets incorporados: busca, abertura da personalização, inclusão no carrinho, entrega, preenchimento do endereço e revisão exercitados em 320×568, 390×844, 768×1024, 1280×800 e 740×360, sem overflow horizontal da página.
+- O QA auxiliar usou React do projeto original, um armazenamento em memória e uma imagem estática em vez de Rive. Não é um build de produção e não valida persistência em navegador, animação, teclado virtual real ou navegação externa.
+- Build Vite e homologação em Android/iOS/desktop com dependências instaladas: pendentes. Não houve publicação ou envio real de pedidos.
+- Roteiro atual: `docs/V0.7.1.md`.
+
+## Validação da v0.7.0 (histórico)
+
+- `npm test`: 11/11 testes aprovados em Node.js 22, inclusive após atualização do endereço e do link Street View. O panorama não foi aberto em navegador neste teste.
+- Análise sintática dos arquivos JS, JSX e MJS: aprovada.
+- `npm ci --offline`: falhou por dependências indisponíveis no cache; tentativa online excedeu o limite de execução.
+- Tentativa de QA de interface com React e Rive do ZIP original: navegação local bloqueada pelo ambiente (`ERR_BLOCKED_BY_ADMINISTRATOR`). Não houve validação visual.
+- Build Vite e testes reais de interface/WhatsApp: pendentes. Nenhuma mensagem real foi enviada.
+- Roteiro de homologação: `docs/V0.7.0.md`. Os registros abaixo são históricos das versões anteriores e não certificam a versão atual.
 
 ## Convenção
 
@@ -251,3 +311,29 @@ Além do gate acima:
 ### Validação técnica da Etapa 8
 - ✅ Sintaxe JS/JSX validada com TypeScript.
 - ⏳ Instalação de dependências/build não concluídos neste ambiente por limite de tempo; validar localmente com `npm install`, `npm run build` e `npm run preview`.
+
+## v0.6.1 — acabamento pré-deploy
+
+- [ ] favicon aparece na aba sem cache antigo;
+- [ ] hero mantém o mesmo enquadramento desktop;
+- [ ] hero mantém o mesmo enquadramento iPhone;
+- [ ] Cactchô aparece após carregamento inicial;
+- [ ] saudação automática funciona;
+- [ ] botão Pedido abre o Cactchô mesmo se tocado cedo;
+- [ ] adicionar item dispara feedback do Cactchô;
+- [ ] editar/remover/quantidade;
+- [ ] ProductModal abre normalmente após lazy load;
+- [ ] fallback estático mantém atendimento caso Rive falhe;
+- [ ] contraste do botão do Cactchô aprovado no Lighthouse;
+- [ ] CSP não bloqueia Rive, imagens ou scripts;
+- [ ] WhatsApp abre somente por ação do usuário;
+- [ ] build;
+- [ ] preview;
+- [ ] PC;
+- [ ] iPhone;
+- [ ] PageSpeed/Lighthouse pós-deploy.
+
+
+## Revisão 0.7.2
+
+11/11 testes automatizados aprovados. Simulação Chromium em 320×568, 390×844, 768×1024, 1280×800 e 740×360, com saudação automática, ajuda, duas adições de produtos, continuar escolhendo, finalizar e revisão de delivery. Sem overflow horizontal no conteúdo dos balões de saudação e confirmação. Rive e armazenamento substituídos apenas na simulação; build oficial e aparelho físico pendentes. Ver docs/V0.7.2.md.

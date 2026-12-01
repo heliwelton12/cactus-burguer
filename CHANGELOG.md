@@ -1,6 +1,127 @@
+# [1.0.3] — Pedido direto e comanda digital
+
+- Envio em texto para o contato da loja em destaque, mantendo os dados e a referência da comanda.
+- PNG opcional: copiar (quando suportado), abrir conversa da loja para colar/anexar, salvar, visualizar e compartilhar nativamente. Fallback sem clipboard; nenhum envio automático.
+- Mantidas as regras da v1.0.2: comanda e texto no mesmo modelo, frete apenas no delivery e confirmação explícita antes de limpar o carrinho.
+- Mantidas as melhorias da v1.0.1: presença dinâmica, sugestões múltiplas opcionais, catálogo e responsividade.
+- 54 testes Node aprovados. Consulte ATUALIZACAO-V1.0.3.md e TESTES.md.
+
+# v1.0.0 — Preparação para lançamento oficial
+
+- Build público parametrizado para Cloudflare Pages, SEO e sitemap gerados automaticamente.
+- Página 404 com Cactchô, rota aproximada e recuperação de falhas de conexão.
+- Segurança, carregamento e acessibilidade revisados; runtime WASM do Rive local.
+- Catálogo e checkout da v0.9.0 preservados. Sem voz, APIs pagas, PWA ou publicação automática.
+- 37 testes Node aprovados; build real pendente. Consulte docs/V1.0.0.md e docs/DEPLOY.md.
+
 # Changelog
 
 Todas as mudanças relevantes do projeto serão registradas neste arquivo.
+
+## [0.9.0] - 2026-11-30
+
+### Adicionado
+- Favoritos locais com filtro e busca; compartilhamento de produtos com Web Share API, cópia ou seleção manual do link; abertura direta do produto pelo parâmetro `produto`.
+- Referência aleatória persistida por carrinho; cópia da mesma mensagem de solicitação enviada ao WhatsApp, com fallback para seleção manual.
+- Localização opcional de delivery mediante permissão do navegador ou link Google Maps; possibilidade de remover antes de enviar; endereço manual permanece obrigatório. Permissão de geolocalização limitada à origem do site no cabeçalho de hospedagem.
+- Confirmação de esvaziamento do carrinho e limpeza de dados locais com diálogo de privacidade, sem apagar dados de outras aplicações.
+- Sugestões do Cactchô por orçamento, surpresa e dúvidas frequentes; todas as recomendações abrem a personalização antes de adicionar.
+- Arte de compartilhamento 1200 × 630 com metadados Open Graph e Twitter; URL absoluta configurável em build. Indexação geral segue desabilitada; robôs de compartilhamento Meta recebem exceção no robots.txt.
+
+### Melhorado
+- Busca indexada em memória, memoização dos cards com callbacks estáveis, atualização de scroll agrupada por frame, navegação por teclado, controles rotulados e áreas de toque. Armazenamento bloqueado não deve interromper o atendimento em memória.
+- Preservados catálogo, preço, horário, endereço, Rive, interações da v0.8.1 e ausência de voz. Nenhuma dependência nova.
+
+### Validação
+- 28/28 testes automatizados aprovados. QA auxiliar em Chromium: fluxo completo de novas funcionalidades aprovado em 320×568, 390×844, 740×360, 768×1024 e 1280×800. Rive substituído por imagem estática, armazenamento em memória, GPS e clipboard simulados, navegação WhatsApp interceptada. Não houve envio real.
+- Build Vite não concluído: dependências nativas Linux do Rollup/esbuild ausentes no cache. URL definitiva de publicação, preview real de compartilhamento, Web Share API, GPS, armazenamento e animações reais devem ser homologados. Sem auditoria formal de acessibilidade ou medição de desempenho.
+
+## [0.8.1] - 2026-11-30
+
+### Removido
+- Síntese de voz e seus controles, avisos e estilos; o Cactchô permanece interativo por texto e animações.
+- Mantidos os demais recursos da v0.8.0, catálogo e responsividade. Nenhuma dependência nova.
+
+### Validação
+- 18/18 testes automatizados aprovados. QA auxiliar em Chromium: fluxo completo aprovado em 320×568, 390×844, 768×1024 e 1280×800; em 740×360, conferido até a tela de agradecimento, com execução interrompida antes de concluir o teste de retorno/repetição. Nos fluxos completos, ausência de controles de voz e de chamadas de síntese confirmada. QA com imagem estática no lugar de Rive, armazenamento em memória e WhatsApp simulado. Build Vite e homologação real de animação/navegador não realizados nesta revisão. Nenhum pedido real enviado e nenhuma publicação realizada.
+
+## [0.8.0] - 2026-11-30
+
+### Adicionado
+- Despedida personalizada após confirmação explícita do envio, com confetes, comemoração Rive e mensagens específicas de entrega/retirada, sem declarar aceitação pela loja.
+- Frases nordestinas variadas por categoria; guia interativo com as oito categorias existentes; sugestões de acompanhamento opcionais, limitadas a uma por pedido durante a sessão.
+- Reações ao toque do mascote, saudação de retorno e mensagens de datas especiais no fuso da Bahia.
+- Síntese de voz opcional em português do Brasil, com botão de ativação/desativação, repetição e preferência por vozes locais; sem novo serviço externo contratado.
+- Histórico opcional de último pedido, salvo no navegador mediante ação explícita; exclusão do histórico e repetição com preços e opções atuais, sem envio automático e sem reusar endereço, pagamento ou observações.
+- Respeito à preferência por movimento reduzido nos novos efeitos visuais. Preservados catálogo, regras de entrega, localização, carrinho e layout da v0.7.2.
+
+### Validação
+- 18/18 testes automatizados aprovados. Fluxo exercitado em Chromium com QA auxiliar em 320×568, 390×844, 768×1024, 1280×800 e 740×360, incluindo guia, voz simulada, reação ao toque, sugestão, checkout, despedida, histórico e repetição. Rive, armazenamento, voz e navegação externa foram simulados; build Vite pendente por cache incompleto. Nenhuma publicação ou mensagem real realizada.
+
+## [0.7.2] - 2026-11-30
+
+### Corrigido
+- Restauradas saudação automática, ajuda e confirmação de item adicionado em celulares e tablets, com as mesmas ações do computador.
+- Balões acima da barra de pedidos, com fechamento acessível; saudação fecha automaticamente após 9 segundos, a confirmação de item permanece até o cliente escolher uma ação ou fechar.
+- Removido aviso visual duplicado de item adicionado; o balão do mascote volta a ser o feedback principal.
+- Saudação não interrompe personalização de produtos ou interação já iniciada; painel oculto enquanto a personalização estiver aberta.
+- Rolagem vertical no conteúdo dos balões; seta do balão desktop fora da área rolável, sem barra horizontal.
+
+### Validação
+- 11/11 testes automatizados aprovados. Interface exercitada em Chromium a 320×568, 390×844, 768×1024, 1280×800 e 740×360: saudação, ajuda, adição de dois itens, continuar escolhendo, finalizar e revisão de delivery. Simulação com imagem estática no lugar do Rive e armazenamento em memória. Build Vite e Rive real não homologados neste ambiente.
+
+## [0.7.1] - 2026-11-30
+
+### Atualizado
+- Removido o selo “A consultar” do cabeçalho; preservados o horário informativo de abertura e a confirmação pelo WhatsApp.
+- Banner e informações da loja mais compactos em telas de até 820 px.
+- Barra inferior móvel com quantidade, subtotal e acesso ao Cactchô; saudação automática desativada em telas pequenas, preservando a confirmação de envio.
+- Categorias com rolagem horizontal, botões de toque maiores e retorno ao início do cardápio ao selecionar categoria.
+- Personalização em folha inferior com rodapé de total e ação fixos; atendimento com área rolável, cabeçalho e fechamento acessíveis.
+- Adaptação ao viewport visível e áreas seguras, sem foco automático nos campos em telas pequenas.
+- Preservados catálogo, adicionais, regras de frete, endereço e link do Street View.
+
+### Validação
+- 11 testes automatizados aprovados; revisão de interface com bundle de QA auxiliar em 320×568, 390×844, 768×1024, 1280×800 e 740×360. A simulação substituiu o Rive e o armazenamento real. Build Vite, aparelho físico, Rive e links externos ainda precisam de homologação; sem publicação.
+
+## [0.7.0] - 2026-11-30
+
+### Adicionado e atualizado
+- Xodó do Sertão corrigido para R$ 18,00; revalidação do preço dos carrinhos antigos.
+- Sem horário fixo de fechamento ou bloqueio temporal de envio; disponibilidade a consultar.
+- Delivery e retirada no atendimento do Cactchô, com endereço e revisão de dados.
+- Frete a consultar e total final a confirmar no delivery, inclusive para pagamentos em dinheiro.
+- Novo formato de mensagem para WhatsApp, com categoria dos itens, personalizações e forma de recebimento.
+- Busca global por nome, categoria e ingrediente, ignorando acentos e pontuação.
+- Links para a fachada no Street View, com endereço atualizado para Travessa Padre Jacobino, 188 (referência mantida ao Colégio Eliel).
+- Testes automatizados de catálogo, checkout, busca e mensagem; comando `npm test`.
+
+### Validação pendente
+- Build Vite e teste de interface no navegador; abertura do panorama do Street View em navegador. Sem publicação.
+
+## [0.6.2] - 2026-11-30
+
+### Atualizado
+- Cardápio de hambúrgueres, cachorros-quentes, cuscuzes, tapiocas, batatas e bebidas conforme seis folhas recebidas.
+- 11 produtos novos, totalizando 58 produtos em 8 categorias.
+- Ingredientes, opções de retirada e adicionais das categorias com novas informações.
+- Carrinhos persistidos revalidados com os preços e opções disponíveis, com aviso ao cliente quando necessário.
+- Pastéis e tapiocas doces preservados; adicionais anteriores dos cachorros-quentes mantidos, aguardando confirmação.
+- Xodó do Sertão registrado provisoriamente a R$ 17,00 pela leitura da anotação; confirmar antes de publicar.
+
+## [0.6.1] - 2026-10-05
+
+### Adicionado
+- Favicon oficial do Cactchô para navegador e iOS.
+- Hero responsivo AVIF/WebP.
+- Fallback visual do Cactchô em caso de falha do Rive.
+- CSP, HSTS e COOP nos headers do Cloudflare Pages.
+
+### Melhorado
+- Contraste dos botões do Cactchô para acessibilidade.
+- Carregamento inicial com code splitting do Cactchô/Rive e ProductModal.
+- Preload e cache da imagem principal.
+- Proteção contra processamento repetido do mesmo evento do Cactchô.
 
 ## [0.6.0-final-candidate] - 2026-10-02
 

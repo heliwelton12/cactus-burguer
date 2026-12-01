@@ -1,57 +1,7 @@
-# SEO e Metadados — Cactus Burguer
+# SEO — v1.0.0
 
-## Estado atual
+O build com URL HTTPS definitiva (`npm run build:public -- URL` ou `VITE_PUBLIC_SITE_URL` no ambiente de produção) gera title, description, canonical, metadados Open Graph absolutos, JSON-LD Restaurant, robots.txt e sitemap.xml. O JSON-LD usa apenas os dados cadastrados; município, CEP e horário de fechamento não foram inventados. O telefone é o WhatsApp já cadastrado. Confirme o município, o CEP e o endereço da loja antes de completar esses campos em uma etapa futura. A URL do sitemap é a raiz, pois o catálogo é uma SPA de página única, com links individuais por query string; não há URLs independentes indexáveis para cada produto.
 
-A cópia em desenvolvimento está propositalmente bloqueada para indexação:
+Sem URL definitiva ou com `VITE_ENABLE_INDEXING=false`, o HTML contém `noindex, nofollow`, não há sitemap público e o robots permite rastrear para ler o noindex. A produção só deve ser indexada após homologação. As URLs de preview do Cloudflare Pages recebem também X-Robots-Tag: noindex. A página 404 tem noindex próprio. O `noscript` contém os 58 produtos e respectivos preços, permitindo consulta ao catálogo mesmo sem JavaScript, sem prometer funcionalidades interativas nesse modo.
 
-```html
-<meta name="robots" content="noindex, nofollow" />
-```
-
-E `public/robots.txt` contém:
-
-```text
-User-agent: *
-Disallow: /
-```
-
-Isso é intencional enquanto a nova versão coexistir apenas como cópia de desenvolvimento/portfólio.
-
-## Antes de tornar a versão indexável
-
-Tomar uma decisão explícita sobre qual endereço deve ser a versão pública principal.
-
-Se a versão Cloudflare passar a ser a principal:
-
-1. alterar robots para permitir rastreamento;
-2. usar `index, follow`;
-3. configurar canonical para a URL oficial;
-4. criar `sitemap.xml` se fizer sentido;
-5. revisar title e description;
-6. adicionar favicon definitivo;
-7. configurar Open Graph/Twitter Cards;
-8. avaliar JSON-LD de negócio local/cardápio com dados verdadeiros;
-9. garantir que não existam duas versões concorrendo sem canonical/estratégia definida.
-
-## Metadados atuais
-
-```text
-Title: Cactus Burguer | Cardápio Digital
-Description: Cardápio digital da Cactus Burguer. Monte seu pedido, personalize os itens e envie pelo WhatsApp.
-Theme color: #1d1813
-```
-
-## Dados estruturados
-
-Não publicar schema com informação inventada. Se for adicionado `LocalBusiness`/`Restaurant`, validar:
-
-- nome;
-- telefone;
-- endereço;
-- horário;
-- URL oficial;
-- meios de contato.
-
-## Regra do QR Code
-
-SEO e domínio da nova cópia não devem alterar automaticamente o QR Code existente. Qualquer migração é uma decisão separada.
+A tag canonical e a imagem social devem apontar para o domínio real. Não há troca automática de QR Code ou de site existente. Registre o domínio oficial no Search Console e envie o sitemap. A indexação/ranking dependem do Google e não são garantidos.
