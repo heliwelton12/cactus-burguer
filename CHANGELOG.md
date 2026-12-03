@@ -1,3 +1,11 @@
+# [1.0.4] — Atualização do cardápio de pastéis (03/12/2026)
+
+- Nove opções de pastéis com nomes, ingredientes e preços atualizados; novos sabores Nordestino e O Bruto; Carne descontinuado.
+- Catálogo com 59 produtos em oito categorias. Adicionais preservados e retiradas opcionais ajustadas.
+- Identificadores dos sete sabores mantidos preservados para favoritos, histórico, carrinhos e links compartilhados.
+- 58 testes automatizados aprovados; build público Vite concluído em 6,51 s no computador do desenvolvedor.
+- Sem alterações no mascote, dependências, checkout ou endereço oficial. Publicação no Cloudflare Pages é uma etapa separada.
+
 # [1.0.3] — Pedido direto e comanda digital
 
 - Envio em texto para o contato da loja em destaque, mantendo os dados e a referência da comanda.
