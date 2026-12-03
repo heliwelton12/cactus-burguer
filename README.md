@@ -6,7 +6,7 @@
   <p><strong>Nordeste é tradição. É sabor. É Cactus!</strong></p>
   <p>Cardápio digital interativo com pedidos pelo WhatsApp, delivery e retirada.</p>
 
-  <p><strong>Versão 1.0.3</strong> · React 19 · Vite 7 · Rive · Cloudflare Pages</p>
+  <p><strong>Versão 1.0.4</strong> · React 19 · Vite 7 · Rive · Cloudflare Pages</p>
 
   <p><a href="https://cactusburguer.pages.dev"><strong>Acessar o cardápio oficial</strong></a></p>
   <p>
@@ -24,7 +24,7 @@
 
 O **Cactus Burguer** é um cardápio digital desenvolvido para facilitar a escolha, a personalização e o envio de pedidos da hamburgueria pelo WhatsApp. A identidade visual valoriza o Nordeste, com tons quentes e o Cactchô como mascote e guia interativo.
 
-A aplicação é responsiva, funciona diretamente no navegador e não exige cadastro ou instalação de aplicativo. O catálogo possui **58 produtos distribuídos em 8 categorias**. O atendimento e a confirmação de cada pedido são realizados pela loja no WhatsApp.
+A aplicação é responsiva, funciona diretamente no navegador e não exige cadastro ou instalação de aplicativo. O catálogo possui **59 produtos distribuídos em 8 categorias (9 opções de pastéis)**. O atendimento e a confirmação de cada pedido são realizados pela loja no WhatsApp.
 
 
 ## Funcionalidades
@@ -120,7 +120,7 @@ Abra o endereço de rede exibido pelo Vite. A localização, a cópia de imagens
 npm test
 ```
 
-A versão 1.0.3 foi entregue com **54 testes automatizados aprovados**, conforme o registro em [ATUALIZACAO-V1.0.3.md](ATUALIZACAO-V1.0.3.md). Os testes cobrem catálogo, valores, carrinho, sugestões, privacidade, checkout, comanda digital e configuração de publicação.
+A versão 1.0.4 passou em **58 testes automatizados**, incluindo quatro novos testes do catálogo de pastéis. O build público foi concluído no computador do desenvolvedor, conforme [ATUALIZACAO-V1.0.4.md](ATUALIZACAO-V1.0.4.md). Os testes cobrem catálogo, valores, carrinho, sugestões, privacidade, checkout, comanda digital e configuração de publicação.
 
 O build de produção e os recursos que dependem de dispositivos reais devem ser validados a cada nova versão. Não há certificação formal de acessibilidade ou auditoria externa de segurança.
 
@@ -181,6 +181,7 @@ cactus-burguer/
 - **`main`**: versão estável do código.
 - **`develop`**: desenvolvimento de melhorias.
 - **`release/v1.0.3`**: histórico da atualização acumulada.
+- **`release/v1.0.4`**: atualização do catálogo de pastéis.
 
 As alterações devem ser testadas antes da integração à versão estável. A publicação no Cloudflare é uma etapa separada.
 
@@ -190,6 +191,7 @@ Para atualizar produtos e preços, edite [src/data/menu.js](src/data/menu.js). P
 
 | Documento | Conteúdo |
 | --- | --- |
+| [Atualização v1.0.4](ATUALIZACAO-V1.0.4.md) | Atualização dos pastéis, testes e publicação. |
 | [Atualização v1.0.3](ATUALIZACAO-V1.0.3.md) | Comanda digital, WhatsApp e instruções da versão. |
 | [Versão 1.0.0](docs/V1.0.0.md) | Base de lançamento e homologação. |
 | [Changelog](CHANGELOG.md) | Histórico das versões e melhorias. |
