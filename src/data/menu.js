@@ -164,50 +164,56 @@ export const products = [
 
   {
     id: 'pastel-dueto-classico', category: 'pasteis', name: 'Dueto Clássico', price: 10,
-    description: 'Queijo e presunto.',
-    removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+    description: 'Queijo, presunto, milho e ervilha.',
+    removable: ['milho', 'ervilha'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
   },
 
   {
-    id: 'pastel-classico-feira', category: 'pasteis', name: 'Clássico da Feira', price: 14,
-    description: 'Carne e queijo.',
-    removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+    id: 'pastel-classico-feira', category: 'pasteis', name: 'Clássico da Feira', price: 15,
+    description: 'Carne, queijo, milho, azeitona e ervilha.',
+    removable: ['milho', 'azeitona', 'ervilha'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
   },
 
   {
     id: 'pastel-italiano', category: 'pasteis', name: 'Italiano', price: 12,
-    description: 'Queijo, presunto, tomate, milho e orégano.',
+    description: 'Queijo, presunto, tomate e milho.',
     removable: ['tomate', 'milho'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
   },
 
   {
-    id: 'pastel-frango-bacon', category: 'pasteis', name: 'Frango e Bacon', price: 13,
-    description: 'Frango e bacon.',
+    id: 'pastel-frango-bacon', category: 'pasteis', name: 'Franbacon', price: 14,
+    description: 'Bacon, frango, queijo, milho e ervilha.',
+    removable: ['milho', 'ervilha'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+  },
+
+  {
+    id: 'pastel-pizza', category: 'pasteis', name: 'Pizza', price: 13,
+    description: 'Queijo, presunto, cheddar, milho, azeitona, tomate e orégano.',
+    removable: ['milho', 'azeitona', 'tomate', 'orégano'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+  },
+
+  {
+    id: 'pastel-calabresa', category: 'pasteis', name: 'Calaboca', price: 13,
+    description: 'Calabresa, milho, azeitona e requeijão cremoso.',
+    removable: ['milho', 'azeitona'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+  },
+
+  {
+    id: 'pastel-frango-queijo', category: 'pasteis', name: 'Frangolino', price: 14,
+    description: 'Frango, queijo, milho, azeitona e requeijão cremoso.',
+    removable: ['milho', 'azeitona'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+  },
+
+  {
+    id: 'pastel-nordestino', category: 'pasteis', name: 'Nordestino', price: 18,
+    description: 'Carne seca, queijo coalho e purê de banana-da-terra.',
     removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
   },
 
   {
-    id: 'pastel-pizza', category: 'pasteis', name: 'Pizza', price: 12,
-    description: 'Queijo, presunto e cheddar.',
-    removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
-  },
-
-  {
-    id: 'pastel-calabresa', category: 'pasteis', name: 'Calabresa', price: 10,
-    description: 'Calabresa.',
-    removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
-  },
-
-  {
-    id: 'pastel-frango-queijo', category: 'pasteis', name: 'Frango e Queijo', price: 12,
-    description: 'Frango e queijo.',
-    removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
-  },
-
-  {
-    id: 'pastel-carne', category: 'pasteis', name: 'Carne', price: 12,
-    description: 'Carne.',
-    removable: [], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
+    id: 'pastel-o-bruto', category: 'pasteis', name: 'O Bruto', price: 22,
+    description: 'Carne, frango, bacon, calabresa, queijo, presunto, milho, azeitona, tomate, orégano e requeijão cremoso.',
+    removable: ['milho', 'azeitona', 'tomate', 'orégano'], additions: [add('Catupiry', 3), add('Cheddar', 3), add('Queijo', 4)],
   },
 
   {

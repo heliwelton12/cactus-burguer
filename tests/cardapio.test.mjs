@@ -3,11 +3,11 @@ import test from 'node:test';
 import { products, categories } from '../src/data/menu.js';
 import { reconcileCart } from '../src/utils/storage.js';
 const get = (id) => products.find(p => p.id === id);
-test('58 produtos, IDs unicos e 8 categorias', () => {
-  assert.equal(products.length, 58);
-  assert.equal(new Set(products.map(p => p.id)).size, 58);
+test('59 produtos, IDs unicos e 8 categorias', () => {
+  assert.equal(products.length, 59);
+  assert.equal(new Set(products.map(p => p.id)).size, 59);
   assert.equal(categories.length, 8);
-  const counts = {hamburgueres:9,'cachorro-quente':5,bebidas:11,pasteis:8,cuscuz:9,tapiocas:8,'tapiocas-doces':2,batatas:6};
+  const counts = {hamburgueres:9,'cachorro-quente':5,bebidas:11,pasteis:9,cuscuz:9,tapiocas:8,'tapiocas-doces':2,batatas:6};
   for (const [id,count] of Object.entries(counts)) assert.equal(products.filter(p => p.category === id).length,count);
   for(const p of products) {
     assert.ok(categories.some(c=>c.id===p.category));

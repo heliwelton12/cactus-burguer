@@ -36,7 +36,7 @@ test('cuscuz e tapiocas recebem cafe, cafe com leite e bebida leve', () => {
   }
 });
 test('pasteis e batatas recebem bebidas frias, nao outros lanches', () => {
-  for (const id of ['pastel-carne','batata-bacon-media']) {
+  for (const id of ['pastel-dueto-classico','pastel-nordestino','pastel-o-bruto','batata-bacon-media']) {
     const offered = suggestCompanions([item(id)],()=>0);
     assert.equal(offered.length,3);
     assert.ok(offered.every(p=>p.category==='bebidas'&&!['cafezinho','cafe-com-leite'].includes(p.id)));

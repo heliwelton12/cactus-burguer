@@ -39,7 +39,7 @@ test('Structured data preserves the address and phone without inventing closing 
   const data=structuredData(origin);
   assert.equal(data.name,STORE.name);assert.equal(data.telephone,`+${STORE.whatsapp}`);assert.equal(data.address.addressRegion,'BA');assert.equal(data.openingHours,undefined);assert.equal(data.geo,undefined);
 });
-test('No-JS fallback contains all 58 products and 8 categories with WhatsApp contact',()=>{
+test('No-JS fallback contains all 59 products and 8 categories with WhatsApp contact',()=>{
   const content=staticMenu();assert.equal((content.match(/<li>/g)||[]).length,products.length);assert.equal((content.match(/<h2>/g)||[]).length,categories.length);assert.ok(content.includes(`https://wa.me/${STORE.whatsapp}`));
 });
 test('Cloudflare Pages serves genuine 404, and security headers preserve geolocation and local WASM',()=>{
